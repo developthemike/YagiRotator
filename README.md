@@ -15,13 +15,13 @@ Two identical worm-gear drives, each turned by a NEMA 17 stepper motor. The lowe
 | Filament | about 0.85 kg |
 | Printer size needed | 120 × 100 mm bed, 91 mm tall |
 
-**Files:** `STL/` has the printed parts (the ending `_x2` means print two), `Yagi_Rotator.f3d` is the full Fusion design with moving joints, and `Yagi_Rotator.step` is for other CAD programs.
+**Files:** [Assembly_Guide.pdf](Assembly_Guide.pdf) shows how to build it, one step per page with exploded and close-up views. `STL/` has the printed parts (the ending `_x2` means print two), `Yagi_Rotator.f3d` is the full Fusion design with moving joints, and `Yagi_Rotator.step` is for other CAD programs.
 
 ## Check these before you print
 
 1. **Boom diameter.** The antenna's instruction sheet gives no dimensions, so the boom was scaled from its drawings: about 17.5 mm. The clamp takes 15 to 26 mm with the same bolts. Measure yours.
 2. **Mast diameter.** The socket fits a 33.4 mm mast (1 in. Schedule 40 PVC). For a different one, open the design in Fusion, go to Modify > Change Parameters, change `mast_od`, and export part 07 again. Sizes 25.4 mm and 42.2 mm were tested in the model.
-3. **Bearing fit.** Print one part 06 first; it takes only 5 g. A 608 bearing should push in by hand. If it doesn't, change `brg_fit` (0.15 mm now) and export parts 01 and 06 again.
+3. **Bearing fit.** Print one part 06 first; it takes only 4 g. A 608 bearing should push in by hand. If it doesn't, change `brg_fit` (0.15 mm now) and export parts 01 and 06 again.
 
 ## Print these
 
@@ -61,35 +61,40 @@ General settings: 0.2 mm layers, 4 walls, 40% infill, no supports.
 | 2 | 5 × 3 mm disc magnet | Home position |
 | 2 | A3144 hall sensor | Home position |
 
-You also need super glue, silicone or PTFE grease, hex keys (1.5, 2 and 3 mm), and a 2.5 mm hex driver with a shaft at least 80 mm long.
+You also need super glue, silicone or PTFE grease, cable ties, hex keys (1.5, 2, 2.5 and 3 mm), and a 2.5 mm hex driver with a shaft at least 80 mm long and no thicker than 4 mm. For the two sensors you need a soldering iron, heat-shrink, thin wire, a multimeter, a 5 V supply and a 10 kΩ resistor.
 
-## Assemble each drive (do this twice)
+## Assembly in short
+
+The full instructions are in [Assembly_Guide.pdf](Assembly_Guide.pdf). This list uses the same step numbers.
+
+### Part A: the drive (build two)
 
 ![Exploded view of one drive](images/exploded.png)
 
-1. Glue four M4 nuts into the hex pockets in the housing floor. The azimuth drive hangs upside down, so loose nuts would fall out.
-2. Glue the hall sensor into the groove on the outside rib, printed side facing the centre.
-3. Slide an M3 nut into the slot at the motor end of the worm, then start the set screw into it from the side.
-4. Push a 608 bearing to the far end of the worm bore and slide the worm into it. Put the second 608 on the motor end of the worm, then slide the bearing carrier over it with the bearing pocket facing in.
-5. Fit the motor with four M3 × 8 screws from the housing side. Do this before the flange goes on, because the flange blocks one of them. The screw nearest the floor is reached through the long hole next to the worm tunnel.
-6. Turn the worm until the set screw shows in the side hole, and tighten it onto the flat of the shaft.
-7. Press a 6806 bearing into each side of the centre bore.
-8. Glue four M4 nuts into the underside of the flange. Test the magnet against the sensor, then glue it into the hole in the flange rim. If the sensor doesn't switch, flip the magnet.
-9. Bolt the worm wheel to the flange with four M3 × 25 screws and M3 nuts. The narrower side of the wheel goes against the flange.
-10. Grease the worm. Push the shaft through both bearings, letting the flange turn a little as the teeth engage.
-11. Turn the drive over and fit the shaft cap with four M3 × 16 screws. Tighten them evenly, just until the flange has no wobble.
+- **A1 Nuts in the housing floor.** Glue four M4 nuts into the hex pockets. The lower drive hangs upside down, so loose nuts would fall out.
+- **A2 Home sensor in the outside rib.** Solder wires to the hall sensor and glue it into the groove, printed side facing the centre.
+- **A3 Set screw in the worm.** Slide an M3 nut into the slot at the motor end, then start the set screw into it from the side.
+- **A4 Worm, bearings and carrier.** Push a 608 bearing onto each end of the worm. Slip the carrier over the one at the motor end, with its deep pocket facing the worm, and slide the stack into the tunnel.
+- **A5 Motor.** Fit it with four M3 × 8 screws from the housing side. The fourth one can't go in through the long hole from outside. Lay it in the groove between two floor ribs, then push it along with the driver through the long hole.
+- **A6 Lock the worm to the motor shaft.** Turn the worm until the set screw shows in the side hole, and tighten it onto the flat of the shaft.
+- **A7 Main bearings.** Press a 6806 bearing into each side of the centre tube.
+- **A8 Nuts and magnet in the flange.** Glue in four M4 nuts. Find the magnet face that switches the sensor, then glue the magnet into the rim with that face outward.
+- **A9 Worm wheel on the flange.** Use four M3 × 25 screws and M3 nuts. The raised ring of the wheel goes against the flange.
+- **A10 Flange into the housing.** Grease the worm. Lower the shaft through both bearings and let the flange turn a little as the teeth engage.
+- **A11 Shaft cap.** Turn the drive over and fit the cap with four M3 × 16 screws. Tighten them evenly, just until the flange no longer rocks.
 
-## Put the rotator together
+### Part B: the rotator
 
 ![Cut-away through both drives](images/cutaway.png)
 
-1. Bolt the elbow bracket to the back of the azimuth drive with four M4 × 20 screws. Do this first, because the elevation drive covers two of them.
-2. Bolt the elevation drive to the upright with its motor at the top. The elevation motor points to the front of the antenna and the azimuth motor points to the rear.
-3. Bolt the mast socket to the azimuth flange and the boom saddle to the elevation flange, four M4 × 20 screws each. When the elevation sensor is lined up with its magnet, the boom should be horizontal.
-4. Feed the motor and sensor cables through the opening in the bracket, down the hollow shaft, and out of the slot in the mast socket.
-5. Slide the socket onto the mast and tighten the two M4 × 30 screws. An optional M5 bolt through the cross hole stops it twisting in wind.
+- **B1 Elbow bracket on the lower drive.** Four M4 × 20 screws go into its closed back. Do this first, because the upper drive covers two of them.
+- **B2 Upper drive on the bracket.** Fit it with four M4 × 20 screws, motor at the top. The upper motor points to the front of the antenna and the lower motor to the rear.
+- **B3 Mast socket on the lower flange.** Fit it with four M4 × 20 screws. Mark the magnet's side on the socket.
+- **B4 Boom saddle on the upper flange.** Fit it with four M4 × 20 screws, the V-groove in line with the magnet. The boom is then level at home.
+- **B5 Cables.** Feed them through the opening in the bracket, down the hollow shaft, and out of the slot in the mast socket.
+- **B6 Onto the mast.** Slide the socket on, turn the marked side north, and tighten the two M4 × 30 screws. An optional M5 bolt through the cross hole stops it twisting in wind.
 
-## Mount the antenna
+## Mount the antenna (steps C1 and C2)
 
 ![The rotator holding the antenna at 40° elevation](images/with_antenna.png)
 
@@ -99,7 +104,7 @@ You also need super glue, silicone or PTFE grease, hex keys (1.5, 2 and 3 mm), a
 - **Use a PVC or fiberglass top section if you can.** A metal mast this close to the elements can detune the antenna.
 - **Leave a loop of slack coax** at the boom.
 
-## Run the motors
+## Run the motors (step C3)
 
 The electronics are not part of this design. You need two stepper drivers and a controller.
 
@@ -135,6 +140,7 @@ Checked in the model:
 
 - No parts collide in 30 positions covering 0° to 180° elevation and the full azimuth circle. The antenna stays at least 10 mm clear of the rotator.
 - The worm and wheel keep a 0.17 mm gap through a full tooth.
+- The assembly steps work in the order given: every part goes in without hitting another, and a tool reaches every screw.
 - Every STL is watertight, matches the Fusion model, and has no layer that starts in mid-air.
 - In the worst case above, the worm and wheel spread apart by about 0.1 mm. Their teeth overlap by 3.2 mm, so they stay engaged.
 
