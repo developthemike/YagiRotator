@@ -12,7 +12,7 @@ Two identical worm-gear drives, each turned by a NEMA 17 stepper motor. The lowe
 | Resolution | 0.045° per full motor step |
 | Gear play | about 0.6° |
 | Output torque | 2.4 to 4.7 N·m calculated, against an estimated need of 1.5 N·m |
-| Filament | about 0.8 kg |
+| Filament | about 0.85 kg |
 | Printer size needed | 120 × 100 mm bed, 91 mm tall |
 
 **Files:** `STL/` has the printed parts (the ending `_x2` means print two), `Yagi_Rotator.f3d` is the full Fusion design with moving joints, and `Yagi_Rotator.step` is for other CAD programs.
@@ -34,7 +34,7 @@ General settings: 0.2 mm layers, 4 walls, 40% infill, no supports.
 | 01 Drive Housing | 2 | 119 g | |
 | 02 Worm | 2 | 19 g | 0.12 mm layers, 100% infill, 8 mm brim, supports from the bed only |
 | 03 Worm Wheel | 2 | 68 g | 100% infill |
-| 04 Output Flange | 2 | 48 g | |
+| 04 Output Flange | 2 | 73 g | 100% infill, because it carries the highest stress |
 | 05 Shaft Cap | 2 | 4 g | |
 | 06 Worm Bearing Carrier | 2 | 4 g | |
 | 07 Mast Socket | 1 | 121 g | |
@@ -107,6 +107,28 @@ The electronics are not part of this design. You need two stepper drivers and a 
 - **Home position:** each sensor switches to low when its magnet lines up. Add a 10 kΩ pull-up resistor if your controller has none. Elevation home is horizontal. Azimuth home is the direction the magnet in the lower flange faces, so for home at north, turn the mast socket until that magnet faces north before you tighten it.
 - **Controller:** a close match is the [SatNOGS Arduino Uno and CNC shield controller](https://wiki.satnogs.org/SatNOGS_Arduino_Uno/CNC_Shield_Based_Rotator_Controller). It drives NEMA 17 motors with A4988 drivers and works with Hamlib and Gpredict. Its [firmware](https://satnogs-rotator-firmware-knegge-aa961ddb684214370854d6e653cfe93.gitlab.io/stepper__motor__controller_8ino_source.html) expects a 54:1 gearbox, so change `RATIO` to 40 and `DEFAULT_HOME_STATE` to `LOW`. This pairing has not been tested.
 
+## Strength check
+
+![Loads, stress, strain and movement in the worst case](images/simulation.png)
+
+This is a calculated worst case: the antenna tip is snagged while both motors push at full torque, in a 45 mph (20 m/s) wind. It was solved with Claude's own finite-element solver, not Autodesk's, for PETG printed with 4 walls and 40% infill.
+
+| | At rest, no wind | Worst case | PETG limit |
+|---|---|---|---|
+| Highest stress (von Mises) | 0.8 MPa | 10.5 MPa | about 39 MPa |
+| Pull between layers at the weakest spot | 0.7 MPa | 7 to 8 MPa through the wall, 14 MPa at the sharp corner | about 16 MPa |
+| Largest stretch | 0.05% | 0.76% | more than 2.6% |
+| Antenna tip moves | 0.3 mm | 21 mm | |
+| Aim shifts | 0.004° | 3° | |
+
+The limits come from one brand's [PETG data sheet](https://cdn.shopify.com/s/files/1/1745/6181/files/prusament-petg-v0-technical-data-sheet.pdf). Yours may differ.
+
+![Close-up of the weakest spot, where the shaft meets the disc](images/weak_spot.png)
+
+- **The weakest spot is where the shaft meets the disc on part 04.** Averaged through the wall, it has about twice the strength it needs.
+- **The peak at the sharp corner is the least certain number.** It kept rising as the calculation got finer.
+- **Printing part 04 at 100% infill helps.** It cuts that peak from about 14 to 9 MPa.
+
 ## What has been checked, and what hasn't
 
 Checked in the model:
@@ -114,11 +136,12 @@ Checked in the model:
 - No parts collide in 30 positions covering 0° to 180° elevation and the full azimuth circle. The antenna stays at least 10 mm clear of the rotator.
 - The worm and wheel keep a 0.17 mm gap through a full tooth.
 - Every STL is watertight, matches the Fusion model, and has no layer that starts in mid-air.
-- In a simulation at 5 N·m, the housing lets the worm move 0.03 mm away from the wheel.
+- In the worst case above, the worm and wheel spread apart by about 0.1 mm. Their teeth overlap by 3.2 mm, so they stay engaged.
 
 Not checked:
 
 - **Nothing has been printed yet.** Expect to adjust fits for your printer.
 - The antenna's size and weight (about 0.5 kg) are estimates from the drawings.
 - The torque figures are calculated. Real friction depends on the print and the grease.
-- Wind has not been tested, and the rotator is not weatherproof. Take it down or cover it in bad weather.
+- The strength check covers a steady 45 mph wind. Gusts, shaking, repeated loads, heat and ageing were left out.
+- The rotator is not weatherproof. Take it down or cover it in bad weather.
